@@ -1,0 +1,64 @@
+Process step by step! Need know mysql code and can use management as mysql workbranch by oracle.
+exemple named xui.bouquets - Database(xui).table(Bouquets)
+
+1 - Do your backup - On your XUI.ONE Server
+Run as root: mysqldump xui > backup.sql
+2 - Install mysql workbranch or navicat Premium
+3 - Create a external user for mysql on your ODIN MAINSERVER. (SEE BELOW HOW TO CREATE THE USER IN THE DATABASE.)
+4 - Connect your database and create new schema named xui ( run --> create schema xui; )
+5 - Dump your backup for new schema (Upload backup.sql to your new Odin (It's OK to use /root)
+Run as root: mysql xui < /root/backup.sql
+
+Fallow the step above and run the codes and fix issue if have!
+
+When you're done, do a bulk edit to fix the package error or the bouquets error.
+
+- When you're done, do a mass edit to fix the package error, the bouquets error, admin-resellers-users passwords, etc.
+- Don't forget to check if your mainserver IP is correct after restoring the backup.
+- Also check http and https ports in configs and nginx.conf.
+
+Select the xtream_iptvpro database and run the below queries in sequence.
+================================
+
+01-insertBOUQUETS.sql
+02-insertCATEGORIES.sql
+03-insertPACKAGES.sql
+04-insertEPG.sql
+05-insertMEMBER_GROUPS.sql
+06-insertREG_USERS.sql
+07-insertUSERS.sql
+08-insertMAG_DEVICES.sql
+09-insertSTREAMS.sql
+10-insertSTREAMS_SYS.sql
+11-insertSTREAMS_OPTIONS.sql
+12-insertSERIES.sql
+13-insertSERIESEPISODES.sql
+14-insertSERVERS.sql
+15 - Final Update.sql
+16 - Reset Admin.sql
+
+================================
+
+After completing the process, run the commands below at the terminal prompt to perform a complete analysis of the database and correct any errors in the table structure.
+
+mysqlcheck -u root -p --check --all-databases
+mysqlcheck -u root -p --analyze --all-databases
+mysqlcheck -u root -p --optimize --all-databases
+
+-----------
+For create external user for mysql workbranch if use (before run the follow command change yourusersupport by any user you want)
+
+
+CREATE USER 'YOURUSER'@'%' IDENTIFIED BY 'FrYYdXy08379VrzBBZumba';
+
+GRANT ALL PRIVILEGES ON * . * TO 'YOURUSER'@'%' IDENTIFIED BY 'FrYYdXy08379VrzBBZumba';
+
+FLUSH PRIVILEGES;
+
+-----------
+
+For upgrade icons, need a old backup and use updateIcons.
+have some another codes for use and test. Good luck - I thing to help. 
+
+
+Visit our ODIN discord: https://discord.gg/mH6D7VWXmt

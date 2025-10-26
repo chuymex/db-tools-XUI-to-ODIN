@@ -1,0 +1,1 @@
+UPDATE `streamcreed_db`.`streams` SET `target_container` = REGEXP_REPLACE(target_container, '[mp4]', '["mp4"]'), `auto_restart` = '', `movie_symlink` = '1', `external_push` = '' WHERE (`target_container` = '[mp4]');
